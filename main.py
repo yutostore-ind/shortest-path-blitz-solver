@@ -67,8 +67,10 @@ def main():
         seen[s] = mark
         heap = [(0, s)]
         get_slots = targets.get
+        pop = heappop
+        push = heappush
         while heap:
-            d, u = heappop(heap)
+            d, u = pop(heap)
             if seen[u] != mark or d != dist[u]:
                 continue
             slots = get_slots(u)
@@ -83,7 +85,7 @@ def main():
                 if seen[v] != mark or nd < dist[v]:
                     seen[v] = mark
                     dist[v] = nd
-                    heappush(heap, (nd, v))
+                    push(heap, (nd, v))
 
     out_id = in_name[:-3] if in_name.endswith(".in") else in_name
     os.makedirs("/output", exist_ok=True)
